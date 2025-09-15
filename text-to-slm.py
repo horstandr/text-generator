@@ -3,7 +3,7 @@ import re
 # STEP 1: Convert .txt file to a string, and debloat the text.
 
 # Open the file and read the text line by line as an array.
-input = open("text-generator/input.txt", 'r')
+input = open("input.txt", 'r')
 print('Opening file...')
 lines = input.readlines()
 print('Lines read.')
@@ -48,14 +48,15 @@ text_arr = cleaned.split(' ')
 dictionary = {}
 for i in range(len(text_arr)):
     if i!=len(text_arr)-1:
-        if text_arr[i] in dictionary:
-            dictionary[text_arr[i]].append(text_arr[i+1])
-        else:
-            dictionary[text_arr[i]] = [text_arr[i+1]]
+        if text_arr[i] != "" and text_arr[i+1] != "":
+            if text_arr[i] in dictionary:
+                dictionary[text_arr[i]].append(text_arr[i+1])
+            else:
+                dictionary[text_arr[i]] = [text_arr[i+1]]
 print('Dictionary is made.')
 
 # Writes the dictionary to output.txt
-output = open('text-generator/json.txt', 'w')
+output = open('json.txt', 'w')
 output.write(str(dictionary))
 output.close()
 

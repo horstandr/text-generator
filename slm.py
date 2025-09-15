@@ -30,7 +30,7 @@ length = int(length)
 keyword = keyword.lower()
 
 # Load the database.
-input = open('text-generator/json.txt', 'r')
+input = open('json.txt', 'r')
 data = input.readline()
 input.close()
 
